@@ -3,10 +3,14 @@ nome = "Overgod"
 while True:
     entrada = input("Digite o XP do herói (ou 'sair'): ")
 
-    if entrada == "sair":
+    if entrada.strip().lower() == "sair":
         break
 
-    xp = int(entrada)
+    try:
+        xp = int(entrada)
+    except ValueError:
+        print("XP inválido. Digite um número inteiro ou 'sair'.")
+        continue
 
     if xp <= 1000:
         nivel = "Ferro"
